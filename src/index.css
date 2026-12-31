@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gc-bg: #eff6ff;
+  --gc-card: #ffffff;
+  --gc-line: #dbeafe;
+  --gc-ink: #0b1220;
+  --gc-muted: #475569;
+  --gc-primary: #2563eb;
+  --gc-primary-hover: #1d4ed8;
+  --gc-title: #2563eb;
+  --gc-soft: #dbeafe;
+  --gc-soft-ink: #1d4ed8;
+  --gc-overlay: rgb(11 18 32 / 0.45);
+}
+
+.dark {
+  --gc-bg: #050b1a;
+  --gc-card: #0a152e;
+  --gc-line: #1a2b52;
+  --gc-ink: #eff6ff;
+  --gc-muted: #94a3b8;
+  --gc-primary: #3b82f6;
+  --gc-primary-hover: #2563eb;
+  --gc-title: #60a5fa;
+  --gc-soft: #12224a;
+  --gc-soft-ink: #93c5fd;
+  --gc-overlay: rgb(2 6 18 / 0.65);
+}
+
+@theme inline {
+  --color-bg: var(--gc-bg);
+  --color-card: var(--gc-card);
+  --color-line: var(--gc-line);
+  --color-ink: var(--gc-ink);
+  --color-muted: var(--gc-muted);
+  --color-primary: var(--gc-primary);
+  --color-primary-hover: var(--gc-primary-hover);
+  --color-title: var(--gc-title);
+  --color-soft: var(--gc-soft);
+  --color-soft-ink: var(--gc-soft-ink);
+  --color-overlay: var(--gc-overlay);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--gc-bg);
+    color: var(--gc-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--gc-primary) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gc-primary);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--gc-muted) 35%, transparent) transparent;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--gc-primary) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(
+        560px circle at 12% 8%,
+        color-mix(in srgb, var(--gc-primary) 14%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        640px circle at 88% 0%,
+        color-mix(in srgb, var(--gc-title) 12%, transparent),
+        transparent 55%
+      );
+  }
+}
+
+@keyframes gc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: gc-rise 0.22s ease-out both;
+}
+
+.animate-gc-spin {
+  animation: gc-spin 1s linear infinite;
+}

@@ -1,0 +1,24 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+.vite/
+
+# Environnement local
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Outils
+.wrangler/
+.DS_Store
+*.local
+
+# Journaux
+npm-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo

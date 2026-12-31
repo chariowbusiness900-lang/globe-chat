@@ -1,0 +1,5 @@
+dist
+node_modules
+package-lock.json
+functions/api/supabase/installSql.ts
+prompt-globe-chat.md

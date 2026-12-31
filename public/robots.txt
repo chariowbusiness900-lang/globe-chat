@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /g/
+
+# Globe Chat — les groupes ne sont pas indexables : le lien est la clé.
